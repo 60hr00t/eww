@@ -1,0 +1,331 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .banner {
+    width: 100%;
+    aspect-ratio: 1500/850;
+    background: #f0f0ee;
+    position: relative;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { 100% { background-position: 48px 48px; } }
+
+  .banner-sweep {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 10; overflow: hidden;
+  }
+  .banner-sweep::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 120px;
+    background: linear-gradient(90deg, transparent, rgba(125,255,0,0.06) 30%, rgba(255,255,255,0.35) 50%, rgba(125,255,0,0.06) 70%, transparent);
+    animation: bannerSweep 4s ease-in-out infinite;
+    left: -120px;
+  }
+  @keyframes bannerSweep { 100% { left: 110%; } }
+
+  .noise {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px; pointer-events: none; z-index: 1;
+  }
+
+  .dots { position: absolute; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; z-index: 5; }
+  .dots span { width: 4px; height: 4px; background: #111; border-radius: 50%; opacity: 0.5; animation: dotPulse 3s ease-in-out infinite; }
+  .dots span:nth-child(odd)  { animation-delay: 0.3s; }
+  .dots span:nth-child(3n)   { animation-delay: 0.6s; }
+  @keyframes dotPulse { 0%,100%{opacity:0.5} 50%{opacity:0.15} }
+  .dots.tl { top: 3.5%; left: 4%; }
+  .dots.bl { bottom: 5%; left: 4%; }
+  .dots.br { bottom: 5%; right: 4%; }
+
+  .hamburger { position: absolute; top: 3.5%; right: 4%; display: flex; flex-direction: column; gap: 5px; z-index: 5; }
+  .hamburger span { display: block; height: 2px; background: #222; opacity: 0.6; }
+  .hamburger span:nth-child(1) { width: 28px; }
+  .hamburger span:nth-child(2) { width: 20px; }
+  .hamburger span:nth-child(3) { width: 14px; }
+
+  .slashes { position: absolute; bottom: 5.5%; left: 5%; font-family: 'JetBrains Mono', monospace; font-size: 1.4vw; color: #111; opacity: 0.4; letter-spacing: 3px; z-index: 5; }
+
+  .accent-line {
+    position: absolute; left: 6%; top: 28%; width: 0.35%; height: 48%;
+    background: #7dff00; z-index: 5;
+    animation: lineGlow 2.5s ease-in-out infinite;
+    box-shadow: 0 0 12px rgba(125,255,0,0.6);
+  }
+  @keyframes lineGlow { 0%,100%{box-shadow:0 0 12px rgba(125,255,0,0.6)} 50%{box-shadow:0 0 28px rgba(125,255,0,1)} }
+
+  .name-wrap { position: absolute; left: 9%; top: 26%; z-index: 5; }
+  .name {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(60px, 13vw, 190px);
+    line-height: 0.88; color: #050505;
+    text-transform: uppercase; letter-spacing: 1px;
+    animation: nameReveal 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .name:nth-child(2) { animation-delay: 0.12s; }
+  @keyframes nameReveal { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .tagline { margin-top: 3%; font-size: clamp(10px, 1.6vw, 24px); letter-spacing: 10px; color: #222; text-transform: uppercase; font-weight: 300; animation: nameReveal 0.8s 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+  .tagline .dot { color: #7dff00; margin: 0 12px; font-weight: 900; }
+
+  .circles { position: absolute; right: 3%; top: 10%; width: 50%; aspect-ratio: 1; z-index: 2; }
+  .circles div { position: absolute; border-radius: 50%; border: 1px dashed rgba(0,0,0,0.07); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: rotateSlow 30s linear infinite; }
+  .circles div:nth-child(1) { width: 100%; height: 100%; }
+  .circles div:nth-child(2) { width: 72%; height: 72%; border-color: rgba(125,255,0,0.1); animation-direction: reverse; animation-duration: 22s; }
+  .circles div:nth-child(3) { width: 44%; height: 44%; animation-duration: 16s; }
+  @keyframes rotateSlow { to{transform:translate(-50%,-50%) rotate(360deg)} }
+
+  .float-dot { position: absolute; border-radius: 50%; background: #111; z-index: 4; }
+  .float-dot.d1 { width:5px;height:5px;right:42%;top:32%;animation:floatUp 6s 0s ease-in-out infinite; }
+  .float-dot.d2 { width:4px;height:4px;right:55%;bottom:22%;animation:floatUp 7s 1s ease-in-out infinite; }
+  .float-dot.d3 { width:6px;height:6px;right:35%;bottom:30%;animation:floatUp 5s 2s ease-in-out infinite; }
+  .float-dot.d4 { width:3px;height:3px;right:62%;top:42%;animation:floatUp 8s 0.5s ease-in-out infinite; }
+  @keyframes floatUp { 0%,100%{transform:translateY(0);opacity:0.6} 50%{transform:translateY(-8px);opacity:1} }
+
+  .binary { position: absolute; right: 30%; top: 14%; color: rgba(0,0,0,0.15); font-family: 'JetBrains Mono', monospace; line-height: 1.7; font-size: clamp(9px, 1.1vw, 16px); z-index: 3; animation: binaryFlicker 4s ease-in-out infinite; }
+  @keyframes binaryFlicker { 0%,100%{opacity:1} 45%{opacity:0.4} 50%{opacity:1} 55%{opacity:0.4} 60%{opacity:1} }
+
+  .cloud-icon { position: absolute; right: 8%; top: 7%; z-index: 5; }
+  .cloud-icon svg { width: clamp(36px,5vw,70px); height: auto; animation: cloudFloat 4s ease-in-out infinite; }
+  @keyframes cloudFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+  .plus { position: absolute; color: #7dff00; font-size: clamp(20px,3vw,44px); font-weight: 200; z-index: 5; line-height: 1; animation: plusSpin 8s linear infinite; }
+  .plus.one { right: 4.5%; top: 16%; }
+  .plus.two { right: 34%; bottom: 13%; }
+  @keyframes plusSpin { to{transform:rotate(90deg)} }
+
+  .connector-svg { position: absolute; right: 0; top: 0; width: 55%; height: 100%; z-index: 3; pointer-events: none; opacity: 0.25; }
+  .connector-svg line { stroke: #111; stroke-width: 0.8; stroke-dasharray: 4 6; animation: dashDrift 3s linear infinite; }
+  @keyframes dashDrift { to{stroke-dashoffset:-20} }
+
+  .bracket { position: absolute; width: 28px; height: 28px; z-index: 5; opacity: 0.5; animation: bracketPulse 4s ease-in-out infinite; }
+  @keyframes bracketPulse { 0%,100%{opacity:.5} 50%{opacity:.2} }
+  .bracket.tr { top: 28%; right: 22%; border-top: 2px solid #7dff00; border-right: 2px solid #7dff00; }
+  .bracket.bl { bottom: 18%; right: 20%; border-bottom: 2px solid #7dff00; border-left: 2px solid #7dff00; }
+
+  .target { position: absolute; right: 13%; bottom: 18%; width: clamp(24px,3.5vw,50px); height: clamp(24px,3.5vw,50px); border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.2); z-index: 5; display: flex; align-items: center; justify-content: center; animation: targetPing 2.5s ease-out infinite; }
+  .target::after { content:''; width:30%; height:30%; border-radius:50%; background:#7dff00; animation:dotBlink 2.5s ease-out infinite; }
+  @keyframes targetPing  { 0%,100%{box-shadow:0 0 0 0 rgba(125,255,0,0.4)} 70%{box-shadow:0 0 0 10px rgba(125,255,0,0)} }
+  @keyframes dotBlink    { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── macOS-style Terminal ── */
+  .terminal {
+    position: absolute;
+    right: 7%; top: 30%;
+    width: clamp(260px, 38%, 570px);
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 8;
+    border: 1px solid rgba(255,255,255,0.08);
+    animation: terminalReveal 1s 0.5s cubic-bezier(0.16,1,0.3,1) both,
+               terminalGlow 3s 1.5s ease-in-out infinite;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.4),
+      0 0 40px rgba(125,255,0,0.15),
+      0 28px 70px rgba(0,0,0,0.5);
+  }
+  @keyframes terminalReveal { from{opacity:0;transform:translateY(20px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+  @keyframes terminalGlow { 0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,0.4),0 0 30px rgba(125,255,0,0.12),0 28px 70px rgba(0,0,0,0.5)} 50%{box-shadow:0 0 0 1px rgba(0,0,0,0.4),0 0 55px rgba(125,255,0,0.3),0 28px 70px rgba(0,0,0,0.5)} }
+
+  /* macOS title bar */
+  .terminal-titlebar {
+    height: clamp(28px, 4%, 44px);
+    background: #2d2d2d;
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(8px, 1.5%, 16px);
+    gap: clamp(5px, 0.7%, 8px);
+    border-bottom: 1px solid rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  /* Traffic light buttons */
+  .tl-btn {
+    width: clamp(9px, 1.1vw, 14px);
+    height: clamp(9px, 1.1vw, 14px);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+  .tl-red    { background: #ff5f57; }
+  .tl-yellow { background: #ffbd2e; }
+  .tl-green  { background: #28c840; }
+
+  .titlebar-label {
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(8px, 0.85vw, 11px);
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  /* Terminal body */
+  .terminal-body {
+    position: relative;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+  .terminal-body::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 80px;
+    background: linear-gradient(90deg, transparent, rgba(125,255,0,0.06), transparent);
+    animation: termSweep 3.5s ease-in-out infinite;
+    left: -80px; pointer-events: none; z-index: 2;
+  }
+  @keyframes termSweep { 100% { left: 110%; } }
+
+  .terminal-content {
+    padding: clamp(10px, 3%, 28px) clamp(10px, 3.5%, 32px);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(13px, 2.5vw, 36px);
+    color: #7dff00;
+    text-shadow: 0 0 10px rgba(125,255,0,0.6);
+    position: relative; z-index: 1;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+
+  .prompt-prefix { color: rgba(125,255,0,0.5); }
+
+  .cursor {
+    display: inline-block;
+    width: clamp(7px, 1.3vw, 18px);
+    height: clamp(13px, 2.5vw, 36px);
+    background: #7dff00;
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: cursorBlink 1s step-end infinite;
+    box-shadow: 0 0 8px rgba(125,255,0,0.9);
+  }
+  @keyframes cursorBlink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+  .sig-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #7dff00 30%, #7dff00 70%, transparent); z-index: 9; animation: sigSlide 6s ease-in-out infinite; opacity: 0.7; }
+  @keyframes sigSlide { 0%,100%{transform:scaleX(0.3) translateX(-60%);opacity:0} 30%,70%{transform:scaleX(1) translateX(0);opacity:0.7} }
+
+  .sig-google { position: absolute; bottom: 6%; right: 4%; font-family: 'JetBrains Mono', monospace; font-size: clamp(7px,0.9vw,12px); color: rgba(0,0,0,0.2); letter-spacing: 3px; text-transform: uppercase; z-index: 6; }
+  .sig-google span { color: rgba(125,255,0,0.5); }
+</style>
+
+<div class="banner">
+  <div class="bg-grid"></div>
+  <div class="noise"></div>
+  <div class="banner-sweep"></div>
+
+  <div class="circles"><div></div><div></div><div></div></div>
+
+  <svg class="connector-svg" viewBox="0 0 600 850" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="80" y1="320" x2="200" y2="420"/>
+    <line x1="200" y1="420" x2="340" y2="390"/>
+    <line x1="340" y1="390" x2="440" y2="480"/>
+    <line x1="440" y1="480" x2="560" y2="500"/>
+    <line x1="150" y1="500" x2="300" y2="560"/>
+    <line x1="300" y1="560" x2="420" y2="530"/>
+    <circle cx="200" cy="420" r="3" fill="#111" opacity="0.5"/>
+    <circle cx="340" cy="390" r="3" fill="#7dff00" opacity="0.6"/>
+    <circle cx="440" cy="480" r="3" fill="#111" opacity="0.5"/>
+    <circle cx="300" cy="560" r="3" fill="#7dff00" opacity="0.6"/>
+  </svg>
+
+  <div class="dots tl"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="dots bl"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="dots br"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="hamburger"><span></span><span></span><span></span></div>
+  <div class="slashes">///////</div>
+  <div class="accent-line"></div>
+
+  <div class="float-dot d1"></div>
+  <div class="float-dot d2"></div>
+  <div class="float-dot d3"></div>
+  <div class="float-dot d4"></div>
+
+  <div class="binary">
+    01001110 01100101<br>
+    01110110 01110111<br>
+    01101111 01110010<br>
+    01101011 00100000<br>
+    01110011 01100101<br>
+    01100011 01110101<br>
+    01110010 01100101
+  </div>
+
+  <div class="cloud-icon">
+    <svg viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M60 50H22C13.2 50 6 42.8 6 34c0-7.8 5.6-14.3 13-15.7C21.4 11.2 29.2 6 38 6c10.5 0 19.4 7.2 21.6 17.2C65.8 24.6 70 30 70 36.5c0 7.5-4.5 13.5-10 13.5z" stroke="#7dff00" stroke-width="2" stroke-linecap="round"/>
+      <line x1="40" y1="50" x2="40" y2="58" stroke="#7dff00" stroke-width="2"/>
+      <line x1="32" y1="58" x2="48" y2="58" stroke="#7dff00" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="bracket tr"></div>
+  <div class="bracket bl"></div>
+  <div class="plus one">+</div>
+  <div class="plus two">+</div>
+  <div class="target"></div>
+
+  <div class="name-wrap">
+    <div class="name">ORETT</div>
+    <div class="name">SAMUELS</div>
+    <div class="tagline">IT <span class="dot">•</span> CYBERSECURITY <span class="dot">•</span> CLOUD</div>
+  </div>
+
+  <!-- macOS Terminal -->
+  <div class="terminal">
+    <div class="terminal-titlebar">
+      <div class="tl-btn tl-red"></div>
+      <div class="tl-btn tl-yellow"></div>
+      <div class="tl-btn tl-green"></div>
+      <span class="titlebar-label">orett@cloud — bash</span>
+    </div>
+    <div class="terminal-body">
+      <div class="terminal-content">
+        <span id="typed"></span><span class="cursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sig-bar"></div>
+  <div class="sig-google">orett.<span>samuels</span>@cloud</div>
+</div>
+
+<script>
+const lines = [
+  'root@cloud:~$ ',
+  'root@cloud:~$ whoami',
+  'root@cloud:~$ sudo access --all',
+  'root@cloud:~$ nmap -sV 0.0.0.0',
+];
+let lineIdx = 0, charIdx = 0, deleting = false, pause = 0;
+const el = document.getElementById('typed');
+
+function type() {
+  const line = lines[lineIdx];
+  if (pause > 0) { pause--; setTimeout(type, 80); return; }
+  if (!deleting) {
+    el.textContent = line.slice(0, ++charIdx);
+    if (charIdx === line.length) { deleting = true; pause = 18; setTimeout(type, 80); return; }
+  } else {
+    el.textContent = line.slice(0, --charIdx);
+    if (charIdx === 0) { deleting = false; lineIdx = (lineIdx + 1) % lines.length; pause = 4; }
+  }
+  setTimeout(type, deleting ? 38 : 75);
+}
+type();
+</script>
